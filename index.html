@@ -255,7 +255,7 @@ var VSETS={
   court:['tool','jsp','source','verif','prof','usage','style','secu'],
   moyen:['tool','jsp','source','verif','doses','src_a','contredire','niveau','prof','usage','role','score','style','ambig','secu']
 };
-function extraMax(){var v=state.a.version;return v==='court'?0:(v==='moyen'?2:5);}
+function extraMax(){return 5;}
 var OPT={
   version:[
     {v:'court',l:'Version courte',d:'3 à 5 minutes'},
@@ -845,6 +845,9 @@ function renderMic(){
     if(q.note&&isPaid()){noteOn=true;ph=q.note;val=state.n[q.id]||'';}
   }
   mic.hidden=!(hasField||noteOn);
+  $('micTop').style.display=state.done?'none':'';
+  $('micT').style.display=state.done?'none':'';
+  $('micS').style.display=state.done?'none':'';
   lbl.hidden=!noteOn;note.hidden=!noteOn;
   if(noteOn){
     note.placeholder=ph;
