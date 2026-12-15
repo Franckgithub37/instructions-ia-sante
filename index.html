@@ -240,6 +240,7 @@ var PASTE={
 };
 
 var RUB=[
+  {label:'Version',titre:'Votre version'},
   {label:'Outil',titre:'Votre outil'},
   {label:'Fiabilité',titre:'Limiter les hallucinations'},
   {label:'Sources',titre:'Cadrer les sources'},
@@ -250,7 +251,17 @@ var RUB=[
 ];
 
 /* ---------- Choix à listes ---------- */
+var VSETS={
+  court:['tool','jsp','source','verif','prof','usage','style','secu'],
+  moyen:['tool','jsp','source','verif','doses','src_a','contredire','niveau','prof','usage','role','score','style','ambig','secu']
+};
+function extraMax(){var v=state.a.version;return v==='court'?0:(v==='moyen'?2:5);}
 var OPT={
+  version:[
+    {v:'court',l:'Version courte',d:'3 à 5 minutes, 8 questions'},
+    {v:'moyen',l:'Version moyenne',d:'8 à 10 minutes, 14 à 15 questions'},
+    {v:'complet',l:'Version complète',d:'12 à 15 minutes, 18 à 23 questions selon votre abonnement'}
+  ],
   tool:Object.keys(TOOLS).map(function(k){return {v:k,l:TOOLS[k].l,d:TOOLS[k].d};}),
   prof:[
     {v:'inf',l:'Infirmier(ère)',t:'infirmier(ère)'},
@@ -330,78 +341,80 @@ function yn(id,r,title,sub,info,more){
   return q;
 }
 var QS=[
-  {id:'tool',r:0,type:'choice',required:true,opts:'tool',title:"Quel outil d'IA utilisez-vous, et avec quel abonnement ?",
+  {id:'version',r:0,type:'choice',required:true,opts:'version',title:'Quelle version de vos instructions souhaitez-vous ?',
+   info:"Plus la version est complète, plus l'IA reçoit de règles précises, mais plus le questionnaire est long. Vous pouvez recommencer à tout moment avec une autre version."},
+  {id:'tool',r:1,type:'choice',required:true,opts:'tool',title:"Quel outil d'IA utilisez-vous, et avec quel abonnement ?",
    info:"Les instructions personnalisées sont un texte que l'IA lit avant chacune de vos questions. ChatGPT limite ce texte à 1 500 caractères en gratuit, 5 000 en payant. Plus il y a de place, plus on peut préciser les règles."},
 
-  yn('jsp',1,'Autoriser explicitement le « je ne sais pas »',
+  yn('jsp',2,'Autoriser explicitement le « je ne sais pas »',
      null,
      "Sans cette permission, l'IA préfère inventer une réponse plausible plutôt que d'avouer qu'elle ne sait pas.",
      {intro:"Une hallucination, c'est une réponse fausse dite avec assurance. Aucune consigne ne les supprime, mais ces six règles les réduisent nettement."}),
-  yn('source',1,'Exiger une source vérifiable pour chaque affirmation clinique',
+  yn('source',2,'Exiger une source vérifiable pour chaque affirmation clinique',
      "Chaque information médicale doit être accompagnée de sa source, pour que vous puissiez la vérifier en un clic.",
      "Une réponse sourcée se vérifie. Une réponse sans source vous oblige à croire l'IA sur parole.",
      {note:'ex. : toujours inclure le lien cliquable'}),
-  yn('inventees',1,'Réduire le risque de sources inventées',
+  yn('inventees',2,'Réduire le risque de sources inventées',
      `Aucune consigne ne supprime ce risque, mais celle-ci le réduit : l'IA ne cite que des sources qu'elle a réellement ouvertes et signale les autres comme "à vérifier".`,
      "Une IA peut produire une référence qui a l'air réelle (auteur, année, DOI) alors qu'elle n'existe pas, ou un lien qui mène à un article sans rapport. Cette consigne réduit ce risque sans l'éliminer. Cliquez toujours sur la source avant de vous y fier."),
-  yn('certain',1,"Séparer le certain, le débattu et l'hypothèse",
+  yn('certain',2,"Séparer le certain, le débattu et l'hypothèse",
      "L'IA indique ce qui fait consensus, ce qui est discuté, et ce qui vient de son propre raisonnement.",
      "Vous savez quel crédit accorder à chaque phrase, comme avec un niveau de preuve."),
-  yn('verif',1,'Auto-vérification avant la réponse finale',
+  yn('verif',2,'Auto-vérification avant la réponse finale',
      `C'est la méthode de la "chaîne de vérification" : avant sa réponse finale sur un sujet clinique, l'IA la relit, liste les informations factuelles, vérifie chacune séparément, puis corrige ou retire celles qu'elle ne peut pas confirmer.`,
      "Méthode testée par les chercheurs de Meta (2024) : elle réduit les erreurs factuelles. La réponse prend quelques secondes de plus."),
-  yn('doses',1,'Revérifier doses, unités et noms de médicaments',
+  yn('doses',2,'Revérifier doses, unités et noms de médicaments',
      "Ce sont les erreurs les plus dangereuses, et la HAS les cite en premier.",
      "Une virgule déplacée ou une unité confondue (mg et µg) suffit à rendre une réponse dangereuse."),
 
-  {id:'src_a',r:2,type:'multi',paid:true,opts:'src',free:{ph:'ex. recommandations suisses',lbl:'Autre source (facultatif)'},
+  {id:'src_a',r:3,type:'multi',paid:true,opts:'src',free:{ph:'ex. recommandations suisses',lbl:'Autre source (facultatif)'},
    title:'Quelles sources privilégier pour vos questions cliniques ?',
    sub:"Ce cadre ne s'applique qu'aux questions cliniques. Pour un mail ou un planning, l'IA reste libre.",
    info:"Sans consigne, l'IA mélange recommandations officielles, blogs et forums. En imposant un ordre, vous orientez vers les sources au plus haut niveau de preuve.",
    note:'ex. : je suis en Suisse, privilégie aussi les recommandations suisses'},
-  yn('web',2,'Utiliser la recherche web et dater chaque source',null,
+  yn('web',3,'Utiliser la recherche web et dater chaque source',null,
      "Sans recherche web, l'IA répond de mémoire, et cette mémoire s'arrête à une date. Les recommandations, elles, évoluent.",{paid:true}),
-  {id:'age',r:2,type:'choice',paid:true,opts:'age',def:'5',reco:'5',title:'Ancienneté maximale des sources',
+  {id:'age',r:3,type:'choice',paid:true,opts:'age',def:'5',reco:'5',title:'Ancienneté maximale des sources',
    info:"Les recommandations évoluent : une limite écarte les sources dépassées. Choisissez « Pas de limite » si votre sujet repose sur des références anciennes."},
 
-  yn('contredire',3,'Permission de me contredire',
+  yn('contredire',4,'Permission de me contredire',
      "Ne cherche pas à me donner raison. Si ma question contient une erreur, une prémisse fausse ou une faille logique, dis-le et explique-moi pourquoi.",
      "Les IA ont tendance à vous donner raison. Sur des demandes médicales absurdes, elles obéissaient dans 58 à 100 % des cas ; avec cette seule permission, elles relèvent l'erreur jusqu'à 94 % du temps (étude 2025)."),
-  {id:'niveau',r:3,type:'choice',opts:'niveau',def:'2',reco:'2',title:"Faire preuve d'esprit critique : choisissez votre niveau",
+  {id:'niveau',r:4,type:'choice',opts:'niveau',def:'2',reco:'2',title:"Faire preuve d'esprit critique : choisissez votre niveau",
    sub:"Donne les limites, les contre-arguments et les risques de ce que tu proposes. Ne me flatte pas et n'adoucis pas une mauvaise nouvelle.",
    info:"Sans cette consigne, l'IA présente souvent une seule option, sous son meilleur jour. Pour un usage clinique, visez au moins le niveau 2."},
-  yn('biais',3,'Signaler les biais',
+  yn('biais',4,'Signaler les biais',
      "L'IA précise quand une donnée a été établie sur une population restreinte.",
      "Beaucoup d'études sous-représentent les femmes, les personnes âgées ou certaines origines. Un résultat valable pour les uns peut l'être moins pour vos patients.",
      {paid:true,note:'ex. : sois franc, même sèchement'}),
 
-  {id:'prof',r:4,type:'choice',opts:'prof',title:'Quelle est votre profession ?',
+  {id:'prof',r:5,type:'choice',opts:'prof',title:'Quelle est votre profession ?',
    intro:"Plus l'IA vous connaît, plus elle vise juste. Vous pouvez dicter vos réponses avec le micro.",
    info:"C'est le réglage le plus rentable : l'IA adapte le niveau, les exemples et le contexte français à votre métier."},
-  {id:'lieu',r:4,type:'choice',opts:'lieu',title:'Où exercez-vous ?',
+  {id:'lieu',r:5,type:'choice',opts:'lieu',title:'Où exercez-vous ?',
    info:"Le lieu d'exercice précise le contexte : l'IA adapte ses exemples à votre cadre de travail."},
-  {id:'usage',r:4,type:'multi',opts:'usage',max:{free:3,paid:6},free:{ph:'ex. préparer mes transmissions',lbl:'Autre usage (facultatif)',extra:5},
+  {id:'usage',r:5,type:'multi',opts:'usage',max:{free:3,paid:6},free:{ph:'ex. préparer mes transmissions',lbl:'Autre usage (facultatif)',extra:5},
    title:"J'utilise l'IA pour...",
    info:"En connaissant vos usages, l'IA devine mieux ce que vous attendez quand votre demande est courte."},
-  {id:'pub',r:4,type:'choice',opts:'pub',def:'pro',reco:'pro',title:'À qui s\'adressent les réponses ?',
+  {id:'pub',r:5,type:'choice',opts:'pub',def:'pro',reco:'pro',title:'À qui s\'adressent les réponses ?',
    info:"Le même contenu peut être écrit pour un confrère ou pour un patient. Ce réglage fixe le vocabulaire par défaut."},
-  {id:'role',r:4,type:'choice',opts:'role',def:'assist',reco:'assist',title:"Quel rôle doit jouer l'IA ?",
+  {id:'role',r:5,type:'choice',opts:'role',def:'assist',reco:'assist',title:"Quel rôle doit jouer l'IA ?",
    info:`Le rôle donne le ton et l'angle de la réponse. Attention : "médecin expert" ne rend pas l'IA plus compétente, c'est un cadre de comportement, pas un diplôme.`,
    note:'ex. : tu connais bien le fonctionnement des EHPAD'},
 
-  yn('score',5,"Voulez-vous que l'IA donne un score de fiabilité sur 10 à ses réponses cliniques ?",
+  yn('score',6,"Voulez-vous que l'IA donne un score de fiabilité sur 10 à ses réponses cliniques ?",
      "L'IA met un peu plus de temps à répondre, mais elle réévalue ses réponses et refait une vérification quand le score est faible.",
      "Le score est calculé sur 4 critères vérifiables (sources officielles, sources concordantes, date, controverse). En dessous du seuil, l'IA refait une recherche. Limite : c'est une auto-évaluation. Une IA a tendance à se surestimer, et sans accès au web elle ne peut pas vraiment revérifier. Le score aide, mais c'est votre clic sur la source qui tranche."),
-  {id:'seuil',r:5,type:'choice',paid:true,opts:'seuil',def:'8',reco:'8',when:function(a){return a.score==='oui';},
+  {id:'seuil',r:6,type:'choice',paid:true,opts:'seuil',def:'8',reco:'8',when:function(a){return a.score==='oui';},
    title:"À partir de quel score l'IA doit-elle revérifier ?",
    info:"Plus le seuil est haut, plus l'IA revérifie souvent, et plus la réponse est longue."},
 
-  {id:'style',r:6,type:'choice',opts:'style',def:'direct',reco:'direct',title:'Quel style préférez-vous ?',
+  {id:'style',r:7,type:'choice',opts:'style',def:'direct',reco:'direct',title:'Quel style préférez-vous ?',
    info:`Attention, demander "sois concis" tout court augmente les erreurs : l'IA n'a plus la place de nuancer. Nos formulations gardent toujours les réserves.`},
-  yn('ambig',6,'Demander une précision si la demande est ambiguë',
+  yn('ambig',7,'Demander une précision si la demande est ambiguë',
      "Dans la majorité des cas, préciser sa demande, ou laisser l'IA demander une précision, donne un cadre et une réponse bien plus juste.",
      "Sans cette règle, l'IA comble les trous en devinant (l'âge du patient, le contexte, le traitement en cours). Une question de sa part vaut mieux qu'une supposition."),
-  {id:'secu',r:6,type:'info',title:'Protection des données patients',
+  {id:'secu',r:7,type:'info',title:'Protection des données patients',
    sub:"Cette règle est toujours ajoutée : l'IA vous alertera si vous collez des données qui permettent d'identifier un patient.",
    info:"La HAS demande de ne jamais partager d'informations confidentielles avec une IA grand public."}
 ];
@@ -446,7 +459,7 @@ var TXT={
 
 /* ---------- État (aucune sauvegarde : chaque visite repart de zéro) ---------- */
 function fresh(){
-  var s={cur:'tool',a:{},x:{},m:{},n:{},seen:{},final:'',prompt:null,edited:false,done:false};
+  var s={cur:'version',a:{},x:{},m:{},n:{},seen:{},final:'',prompt:null,edited:false,done:false};
   s.m.src_a=OPT.src.map(function(o){return o.v;});
   s.m.usage=[];
   return s;
@@ -476,6 +489,8 @@ function isPaid(){var l=limit();return l===null||l===5000;}
 function inSeq(q){
   if(q.paid&&!isPaid())return false;
   if(q.when&&!q.when(state.a))return false;
+  var set=VSETS[state.a.version];
+  if(q.id!=='version'&&set&&set.indexOf(q.id)<0)return false;
   return true;
 }
 function seq(){return QS.filter(inSeq);}
@@ -511,8 +526,8 @@ function buildPrompt(){
   else if(prof)l1='Je suis '+prof+', en France.';
   else if(lieu)l1='Je travaille '+lieu+', en France.';
   var us=(state.m.usage||[]).map(function(v){return optOf(qById('usage'),v).t;});
-  (state.m.usage_x||[]).forEach(function(t){us.push(t);});
-  var fu=clean(state.x.usage);if(fu&&(state.m.usage_x||[]).length<5)us.push(fu);
+  (state.m.usage_x||[]).slice(0,extraMax()).forEach(function(t){us.push(t);});
+  var fu=clean(state.x.usage);if(fu&&(state.m.usage_x||[]).length<extraMax())us.push(fu);
   var l2='';
   if(us.length){l2="J'utilise l'IA pour "+(us.length>1?us.slice(0,-1).join(', ')+' et '+us[us.length-1]:us[0])+'.';}
   var l3=a.pub?tx(TXT.pub[a.pub]):'';
@@ -709,7 +724,8 @@ function renderQuestion(){
     });
     h+='</div>';
     if(max)h+='<p class="mx">'+arr.length+' sélectionné'+(arr.length>1?'s':'')+' sur '+max+' maximum</p>';
-    if(q.free&&q.free.extra){
+    if(q.free&&q.free.extra&&extraMax()===0){}
+    else if(q.free&&q.free.extra){
       var ex=state.m[q.id+'_x']||[];
       h+='<label class="fl" for="fTxt">'+q.free.lbl+'</label>';
       if(ex.length){
@@ -717,11 +733,11 @@ function renderQuestion(){
         ex.forEach(function(t,k){h+='<span class="chip2 xc" aria-pressed="true">'+ICON.boxOn+'<span class="xt"></span><button type="button" class="xr" data-act="rmx" data-i="'+k+'" aria-label="Retirer cet usage">&times;</button></span>';});
         h+='</div>';
       }
-      if(ex.length<q.free.extra){
+      if(ex.length<extraMax()){
         h+='<div class="addrow"><input type="text" class="txt" id="fTxt" placeholder="'+q.free.ph+'" autocomplete="off" maxlength="160"><button type="button" class="addx" data-act="addx" aria-label="Ajouter cet usage" title="Valider et ajouter un autre usage">+</button></div>';
-        h+='<p class="mx">'+ex.length+' / '+q.free.extra+' autres usages ajoutés. Validez avec + pour en ajouter un autre.</p>';
+        h+='<p class="mx">'+ex.length+' / '+extraMax()+' autres usages ajoutés. Validez avec + pour en ajouter un autre.</p>';
       }else{
-        h+='<p class="mx">Maximum atteint : '+q.free.extra+' autres usages.</p>';
+        h+='<p class="mx">Maximum atteint : '+extraMax()+' autres usages.</p>';
       }
     }
     else if(q.free)h+='<label class="fl" for="fTxt">'+q.free.lbl+'</label><input type="text" class="txt" id="fTxt" placeholder="'+q.free.ph+'" autocomplete="off" maxlength="160">';
@@ -758,6 +774,7 @@ $('card').addEventListener('click',function(e){
   else if(act==='pick'){
     state.a[q.id]=v;
     if(q.id==='tool'){trimUsage();}
+    if(q.id==='version'){state.m.usage_x=(state.m.usage_x||[]).slice(0,extraMax());if(extraMax()===0)state.x.usage='';}
     var o=optOf(q,v);
     renderSteps();renderQuestion();renderMic();updateCount();
     if(o&&o.ask){var f=$('fTxt');if(f)f.focus();}
@@ -765,7 +782,7 @@ $('card').addEventListener('click',function(e){
   }
   else if(act==='addx'){
     var ex2=state.m[q.id+'_x']||[],tv=clean(state.x[q.id]);
-    if(tv&&ex2.length<q.free.extra){ex2.push(tv);state.m[q.id+'_x']=ex2;state.x[q.id]='';}
+    if(tv&&ex2.length<extraMax()){ex2.push(tv);state.m[q.id+'_x']=ex2;state.x[q.id]='';}
     renderQuestion();renderMic();updateCount();
     var f2=$('fTxt');if(f2)f2.focus();
   }
