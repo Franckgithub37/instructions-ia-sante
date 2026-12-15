@@ -258,9 +258,9 @@ var VSETS={
 function extraMax(){var v=state.a.version;return v==='court'?0:(v==='moyen'?2:5);}
 var OPT={
   version:[
-    {v:'court',l:'Version courte',d:'3 à 5 minutes, 8 questions'},
-    {v:'moyen',l:'Version moyenne',d:'8 à 10 minutes, 14 à 15 questions'},
-    {v:'complet',l:'Version complète',d:'12 à 15 minutes, 18 à 23 questions selon votre abonnement'}
+    {v:'court',l:'Version courte',d:'3 à 5 minutes'},
+    {v:'moyen',l:'Version moyenne',d:'8 à 10 minutes'},
+    {v:'complet',l:'Version complète',d:'12 à 15 minutes'}
   ],
   tool:Object.keys(TOOLS).map(function(k){return {v:k,l:TOOLS[k].l,d:TOOLS[k].d};}),
   prof:[
@@ -681,7 +681,7 @@ function renderQuestion(){
   var inRub=s.filter(function(x){return x.r===q.r;}),pos=inRub.indexOf(q);
   var dots='';inRub.forEach(function(x,j){dots+='<i class="'+(j<=pos?'f':'')+'"></i>';});
   var back='<button type="button" class="nav" data-act="back" aria-label="Question précédente"'+(i===0?' disabled':'')+'>'+ICON.back+'</button>';
-  var h='<div class="top"><span class="chip">'+ICON.target+'Question '+(i+1)+' sur '+s.length+'</span><span class="dots" aria-hidden="true">'+dots+'</span></div>'+
+  var h=(q.id==='version'?'':'<div class="top"><span class="chip">'+ICON.target+'Question '+(i+1)+' sur '+s.length+'</span><span class="dots" aria-hidden="true">'+dots+'</span></div>')+
     '<p class="eyebrow">'+RUB[q.r].titre+'</p>';
   if(q.intro&&pos===0)h+='<p class="intro">'+q.intro+'</p>';
   h+='<h1 class="q'+(q.title.length>46?' long':'')+'">'+q.title+'<button type="button" class="qm" data-act="info" id="bInfo" aria-expanded="false" aria-controls="info" aria-label="Plus d\'information sur cette question">?</button></h1>'+
