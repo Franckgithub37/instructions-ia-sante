@@ -27,7 +27,7 @@ body::after{content:'';position:fixed;left:0;bottom:0;width:300px;height:200px;p
   -webkit-mask-image:linear-gradient(45deg,#000,transparent 72%);mask-image:linear-gradient(45deg,#000,transparent 72%)}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
-.app{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:26px 24px 40px;display:flex;flex-direction:column;gap:20px}
+.app{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:26px 24px 40px;display:flex;flex-direction:column;gap:20px}
 
 /* En-tête */
 .hd{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -35,6 +35,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .hd-t{flex:1;min-width:260px}
 .ttl{margin:0;font:700 clamp(30px,4.6vw,48px)/1.06 var(--fd);letter-spacing:-.02em;color:var(--night)}
 .sbt{margin:6px 0 0;font:600 clamp(15px,1.9vw,20px)/1.3 var(--fd);color:#3F6FC9}
+.logo{flex:none;height:74px;width:auto;margin-top:-4px}
 .pill{flex:none;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 10px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--night);font:700 16px var(--fd);box-shadow:0 8px 18px rgba(255,128,0,.16)}
 
 /* Tuiles 3D */
@@ -53,13 +54,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tile.xl{width:122px;height:122px;border-radius:34px}
 
 /* Progression */
-.prog{background:rgba(255,255,255,.92);border:1px solid #DCEBF7;border-radius:26px;padding:18px 24px 8px;box-shadow:0 14px 36px rgba(20,80,140,.10)}
-.prog-top{display:flex;align-items:center;gap:18px}
-.pct{font:700 40px/1 var(--fd);color:var(--night);min-width:104px}
-.pct small{font-size:22px;color:var(--orange-b);margin-left:3px}
-.pst b{display:block;font:700 17px var(--fd);color:var(--night)}
-.pst span{font-size:13px;color:var(--grey)}
-.track{position:relative;height:108px;margin:0 36px}
+.prog{display:grid;grid-template-columns:320px minmax(0,1fr);background:#fff;border:1px solid #DCEBF7;border-radius:26px;box-shadow:0 14px 36px rgba(20,80,140,.10);overflow:hidden}
+.prog-l{display:flex;align-items:center;gap:18px;padding:20px 22px;background:linear-gradient(160deg,#F4FAFF,#E2F1FC);border-right:1px solid #DCEBF7}
+.prog-r{display:flex;align-items:center;padding:6px 8px 0;min-width:0}
+.ring{position:relative;flex:none;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .rb{stroke:#D6E8F5}
+.ring .rf{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .45s ease}
+.pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 27px/1 var(--fd);color:var(--night)}
+.pct small{font-size:15px;color:var(--orange-b);margin-left:1px}
+.pst{min-width:0}
+.pst b{display:block;font:700 19px/1.2 var(--fd);color:var(--night)}
+.pst span{display:inline-block;margin-top:9px;padding:4px 12px;border-radius:999px;background:#fff;border:1.5px solid #FFC28A;color:var(--orange-b);font:700 12.5px var(--fb);box-shadow:0 3px 8px rgba(232,96,8,.10)}
+.track{position:relative;height:108px;margin:0 46px;width:100%}
 .rail{position:absolute;left:0;right:0;top:46px;height:10px;border-radius:6px;background:#DCEBF7;box-shadow:inset 0 1px 2px rgba(20,80,140,.15)}
 .rail i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#29ABE2,#2F6CD8);transition:width .4s ease}
 .bub{position:absolute;top:0;transform:translateX(-50%);transition:left .4s ease;background:linear-gradient(180deg,var(--orange-a),var(--orange-b));color:#fff;font:700 13px var(--fd);padding:3px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(255,128,0,.35);white-space:nowrap}
@@ -89,19 +97,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ckb{position:absolute;right:-12px;top:-10px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--orange-a),var(--orange-b));color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(255,128,0,.4)}
 .ckb svg{width:18px;height:18px}
 .ckb.no{background:linear-gradient(180deg,#9DB3C5,#6F8AA0);box-shadow:0 8px 16px rgba(60,90,120,.3)}
-.badge{position:absolute;right:-8px;bottom:-4px;z-index:3;width:74px;height:74px;border-radius:22px;background:linear-gradient(180deg,#fff,#E3F2FC);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 24px rgba(40,120,190,.25),inset 0 2px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.badge b{font:800 28px var(--fd);color:var(--night)}
-.badge small{margin-top:3px;font:600 11px var(--fb);color:var(--mid)}
+.plab{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 15px var(--fd);color:#0B4A7B;letter-spacing:.01em}
+.badge{position:absolute;right:-10px;bottom:-6px;z-index:3;width:86px;height:80px;border-radius:22px;background:linear-gradient(180deg,#fff,#E3F2FC);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 24px rgba(40,120,190,.25),inset 0 2px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.badge b{font:800 30px var(--fd);color:var(--night)}
+.badge small{margin-top:4px;font:700 16px var(--fd);color:var(--mid)}
 .minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;max-width:210px}
 .main{padding:28px 30px 26px;min-width:0}
-.eyebrow{margin:0 0 6px;font:700 12.5px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-b)}
+.eyebrow{margin:0 0 10px;font:700 16.5px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--orange-b)}
 .q{margin:0 0 12px;font:700 clamp(22px,2.7vw,30px)/1.2 var(--fd);color:var(--night);text-wrap:balance}
 .q.long{font-size:clamp(19px,2.3vw,25px)}
 .qm{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;border-radius:50%;border:2.5px solid var(--bright);background:#fff;color:var(--mid);font:700 15px var(--fd);vertical-align:middle;padding:0;position:relative;top:-2px}
 .qm[aria-expanded="true"]{background:var(--bright);color:#fff}
-.info{margin:0 0 14px;padding:12px 14px;border-radius:18px;background:#EAF6FD;border-left:4px solid var(--bright);font-size:14px;color:var(--text)}
+.info{margin:0 0 14px;padding:12px 14px;border-radius:18px;background:#EAF6FD;border:1px solid #BFE3F7;border-left:4px solid var(--bright);box-shadow:0 4px 14px rgba(20,110,180,.08);font-size:14px;color:var(--text)}
 .info[hidden]{display:none}
-.intro{margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#FFF3E6;border-left:4px solid var(--orange);font-size:13.5px}
+.intro{margin:0 0 14px;padding:11px 14px;border-radius:16px;background:#FFF3E6;border:1px solid #FFD3A8;border-left:4px solid var(--orange);box-shadow:0 4px 14px rgba(232,96,8,.09);font-size:13.5px}
 .sub{margin:0 0 16px;font-size:15px;color:var(--text)}
 .row{display:flex;align-items:center;gap:12px}
 .nav{width:50px;height:50px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;color:#1A5E92;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .2s}
@@ -121,6 +130,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .gen svg{width:26px;height:26px}
 .gen[disabled]{opacity:.4;box-shadow:none;cursor:default}
 .row2 .gen{flex:1;margin:0;height:56px}
+.sp{flex:1}
 
 /* Choix à tuiles */
 .opts{display:grid;gap:12px;margin:4px 0 6px}
@@ -129,7 +139,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:66px;text-align:left;border-radius:20px;border:2px solid var(--line);background:#fff;color:var(--night);padding:10px 44px 10px 10px;font:600 15px/1.3 var(--fb);transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--bright)}
 .opt .tile{width:46px;height:46px;border-radius:15px}
-.opt.vert{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px 14px}
+.opt.vert{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 44px 14px 14px}
 .opt.vert .tile{width:62px;height:62px;border-radius:20px}
 .opt .ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .opt .ot small{font:500 12.5px/1.35 var(--fb);color:var(--grey)}
@@ -188,9 +198,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .btn.pri{border:0;background:linear-gradient(180deg,var(--orange-a),var(--orange-b));color:#fff;box-shadow:0 8px 18px rgba(255,128,0,.3)}
 .btn.sec{border:2px solid var(--line);background:#fff;color:var(--night)}
 .cm{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--mid);min-height:19px}
-.panel{margin-top:14px;padding:12px 14px;border-radius:18px;background:#EAF6FD;border-left:4px solid var(--bright);font-size:13.5px}
+.panel{margin-top:14px;padding:12px 14px;border-radius:18px;background:#EAF6FD;border:1px solid #BFE3F7;border-left:4px solid var(--bright);box-shadow:0 4px 14px rgba(20,110,180,.08);font-size:13.5px}
 .panel b{color:var(--night)}
-.panel.t2{background:#FFF3E6;border-left-color:var(--orange)}
+.panel.t2{background:#FFF3E6;border-color:#FFD3A8;border-left-color:var(--orange);box-shadow:0 4px 14px rgba(232,96,8,.09)}
 .pn{display:flex;align-items:center;gap:12px}
 .foot{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--grey);text-align:center}
 .foot button{background:none;border:0;color:var(--mid);font:700 14px var(--fb);text-decoration:underline;text-underline-offset:4px;padding:4px 6px}
@@ -202,21 +212,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   .plate{height:46px;border-radius:20px}
   .tile.xl{width:88px;height:88px;border-radius:26px}
   .tw{margin-left:-44px;top:8px}
-  .badge{width:56px;height:56px;border-radius:17px;right:-14px}
-  .badge b{font-size:21px}
+  .badge{width:66px;height:62px;border-radius:17px;right:-14px}
+  .badge b{font-size:22px}
+  .badge small{font-size:13px}
+  .plab{left:12px;font-size:12px}
   .main{padding:22px 18px 20px}
   .opts.g2,.opts.g3{grid-template-columns:1fr}
   .opt.vert{flex-direction:row;align-items:center;padding:10px 44px 10px 10px}
   .opt.vert .tile{width:46px;height:46px;border-radius:15px}
   .opt.vert .ck,.opt.vert .tg{top:10px;bottom:auto;right:10px}
   .opt.vert .tg{right:44px;top:12px}
-  .track{margin:0 20px}
+  .prog{grid-template-columns:1fr}
+  .prog-l{border-right:0;border-bottom:1px solid #DCEBF7;padding:16px 18px}
+  .ring{width:76px;height:76px}
+  .pct{font-size:22px}
+  .track{margin:0 26px}
   .nd{width:46px}
   .nd .tile{width:32px;height:32px;border-radius:11px}
   .nd{top:36px}
   .nd .ndl{display:none}
   .nd.on .ndl{display:block;position:absolute;top:40px;width:96px;left:50%;margin-left:-48px}
-  .pct{font-size:32px;min-width:86px}
   .resw{padding:22px 18px 20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -230,15 +245,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
       <h1 class="ttl">Mes instructions IA santé</h1>
       <p class="sbt">Répondez à quelques questions, on rédige vos instructions personnalisées.</p>
     </div>
-    <span class="pill" id="pill"></span>
+    <img class="logo" src="logo-elliacare.svg" alt="Elliacare" width="190" height="74">
   </header>
 
   <section class="prog" aria-label="Progression">
-    <div class="prog-top">
-      <div class="pct" id="pct" aria-live="polite"></div>
-      <div class="pst" id="pst"></div>
+    <div class="prog-l">
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA9C3C"/><stop offset="1" stop-color="#E86008"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="ringF" cx="60" cy="60" r="52"/></svg><span class="pct" id="pct"></span></div>
+      <div class="pst" id="pst" aria-live="polite"></div>
     </div>
-    <div class="track" id="steps"></div>
+    <div class="prog-r"><div class="track" id="steps"></div></div>
   </section>
 
   <div class="recap" id="recap"></div>
@@ -297,9 +312,9 @@ var VSETS={
 function extraMax(){return 5;}
 var OPT={
   version:[
-    {v:'court',l:'Version courte',d:'3 à 5 minutes'},
-    {v:'moyen',l:'Version intermédiaire',d:'8 à 10 minutes'},
-    {v:'complet',l:'Version complète',d:'12 à 15 minutes'}
+    {v:'court',l:'Version courte',d:'3 minutes'},
+    {v:'moyen',l:'Version intermédiaire',d:'5 minutes'},
+    {v:'complet',l:'Version complète',d:'8 minutes'}
   ],
   tool:Object.keys(TOOLS).map(function(k){return {v:k,l:TOOLS[k].l,d:TOOLS[k].d};}),
   prof:[
@@ -323,12 +338,14 @@ var OPT={
     {v:'autre',l:'Autre',ask:"Votre lieu d'exercice",ph:'ex. en cabinet de groupe',fmt:'{x}'}
   ],
   usage:[
-    {v:'cour',l:'Rédiger des courriers et comptes rendus',t:'rédiger des courriers et comptes rendus'},
-    {v:'pat',l:'Préparer des documents de communication patients HDS',t:'préparer des documents de communication patients HDS'},
-    {v:'recos',l:'Synthétiser des recommandations',t:'synthétiser des recommandations'},
-    {v:'veille',l:'Faire de la veille scientifique',t:'faire de la veille scientifique'},
-    {v:'form',l:'Préparer une formation ou un cours',t:'préparer une formation ou un cours'},
-    {v:'orga',l:'Organiser le travail (plannings, procédures, protocoles)',t:'organiser le travail (plannings, procédures, protocoles)'}
+    {v:'cour',l:'Courriers',t:'rédiger des courriers'},
+    {v:'cr',l:'Comptes rendus',t:'rédiger des comptes rendus'},
+    {v:'pat',l:'Communication patient',t:'préparer des documents de communication patient'},
+    {v:'recos',l:'Synthèse de recommandations',t:'synthétiser des recommandations'},
+    {v:'veille',l:'Veille scientifique',t:'faire de la veille scientifique'},
+    {v:'form',l:'Formation et cours',t:'préparer des formations et des cours'},
+    {v:'orga',l:'Organisation du travail',t:'organiser le travail'},
+    {v:'proc',l:'Procédures et protocoles',t:'rédiger des procédures et des protocoles'}
   ],
   pub:[
     {v:'pro',l:'Aux professionnels de santé'},
@@ -344,11 +361,11 @@ var OPT={
     {v:'autre',l:'Autre',ask:'Le rôle souhaité',ph:'ex. coordinateur de parcours',fmt:'{x}'}
   ],
   src:[
-    {v:'has',l:'HAS et sociétés savantes françaises',t:'HAS et sociétés savantes françaises'},
-    {v:'ansm',l:'ANSM et base publique des médicaments',t:'ANSM et base publique des médicaments'},
-    {v:'cochrane',l:'Revues systématiques (Cochrane)',t:'revues systématiques (Cochrane)'},
-    {v:'pubmed',l:'Articles scientifiques (PubMed)',t:'articles scientifiques (PubMed)'},
-    {v:'inter',l:'Recommandations européennes et internationales (ESC, OMS...)',t:'recommandations européennes et internationales (ESC, OMS...)'}
+    {v:'has',l:'HAS et sociétés savantes françaises',t:'HAS et sociétés savantes françaises',sh:'HAS et sociétés savantes'},
+    {v:'ansm',l:'ANSM et base publique des médicaments',t:'ANSM et base publique des médicaments',sh:'ANSM'},
+    {v:'cochrane',l:'Revues systématiques (Cochrane)',t:'revues systématiques (Cochrane)',sh:'Cochrane'},
+    {v:'pubmed',l:'Articles scientifiques (PubMed)',t:'articles scientifiques (PubMed)',sh:'PubMed'},
+    {v:'inter',l:'Recommandations européennes et internationales (ESC, OMS...)',t:'recommandations européennes et internationales (ESC, OMS...)',sh:'recommandations internationales'}
   ],
   age:[
     {v:'5',l:'5 ans',t:'5'},
@@ -366,10 +383,15 @@ var OPT={
     {v:'7',l:'7 sur 10'},
     {v:'9',l:'9 sur 10'}
   ],
+  plan:[
+    {v:'clin',l:'Plan clinique',d:'Réponse courte, détails, sources, score.'},
+    {v:'deci',l:'Plan décision',d:'Contexte, options, recommandation, vigilance.'},
+    {v:'synth',l:'Plan synthèse',d:"L'essentiel, incertitudes, à vérifier, sources."}
+  ],
   style:[
     {v:'direct',l:'Direct',d:'La réponse principale d\'abord.'},
     {v:'pedago',l:'Pédagogique',d:'Pas à pas, avec un exemple.'},
-    {v:'struct',l:'Structuré',d:'Toujours le même plan.'}
+    {v:'struct',l:'Structuré',d:'Un plan fixe, au choix parmi trois.'}
   ]
 };
 
@@ -406,7 +428,7 @@ var QS=[
      "Ce sont les erreurs les plus dangereuses, et la HAS les cite en premier.",
      "Une virgule déplacée ou une unité confondue (mg et µg) suffit à rendre une réponse dangereuse."),
 
-  {id:'src_a',r:3,type:'multi',paid:true,opts:'src',free:{ph:'ex. recommandations suisses',lbl:'Autre source (facultatif)'},
+  {id:'src_a',r:3,type:'multi',opts:'src',free:{ph:'ex. recommandations suisses',lbl:'Autre source (facultatif)',extra:5,u:'source',up:'sources',ag:'ajoutées',un:'une autre'},
    title:'Quelles sources privilégier pour vos questions cliniques ?',
    sub:"Ce cadre ne s'applique qu'aux questions cliniques. Pour un mail ou un planning, l'IA reste libre.",
    info:"Sans consigne, l'IA mélange recommandations officielles, blogs et forums. En imposant un ordre, vous orientez vers les sources au plus haut niveau de preuve.",
@@ -432,7 +454,7 @@ var QS=[
    info:"C'est le réglage le plus rentable : l'IA adapte le niveau, les exemples et le contexte français à votre métier."},
   {id:'lieu',r:5,type:'choice',opts:'lieu',title:'Où exercez-vous ?',
    info:"Le lieu d'exercice précise le contexte : l'IA adapte ses exemples à votre cadre de travail."},
-  {id:'usage',r:5,type:'multi',opts:'usage',max:{free:3,paid:6},free:{ph:'ex. préparer mes transmissions',lbl:'Autre usage (facultatif)',extra:5},
+  {id:'usage',r:5,type:'multi',opts:'usage',max:{free:3,paid:8},free:{ph:'ex. transmissions',lbl:'Autre usage (facultatif)',extra:5,u:'usage',up:'usages',ag:'ajoutés',un:'un autre'},
    title:"J'utilise l'IA pour...",
    info:"En connaissant vos usages, l'IA devine mieux ce que vous attendez quand votre demande est courte."},
   {id:'pub',r:5,type:'choice',opts:'pub',def:'pro',reco:'pro',title:'À qui s\'adressent les réponses ?',
@@ -443,19 +465,16 @@ var QS=[
 
   yn('score',6,"Voulez-vous que l'IA donne un score de fiabilité sur 10 à ses réponses cliniques ?",
      "L'IA met un peu plus de temps à répondre, mais elle réévalue ses réponses et refait une vérification quand le score est faible.",
-     "Le score est calculé sur 4 critères vérifiables (sources officielles, sources concordantes, date, controverse). En dessous du seuil, l'IA refait une recherche. Limite : c'est une auto-évaluation. Une IA a tendance à se surestimer, et sans accès au web elle ne peut pas vraiment revérifier. Le score aide, mais c'est votre clic sur la source qui tranche."),
-  {id:'seuil',r:6,type:'choice',paid:true,opts:'seuil',def:'8',reco:'8',when:function(a){return a.score==='oui';},
-   title:"À partir de quel score l'IA doit-elle revérifier ?",
-   info:"Plus le seuil est haut, plus l'IA revérifie souvent, et plus la réponse est longue."},
+     "Le score est calculé sur 4 critères vérifiables (sources officielles, sources concordantes, date, controverse). En dessous de 8 sur 10, l'IA refait une recherche. Limite : c'est une auto-évaluation. Une IA a tendance à se surestimer, et sans accès au web elle ne peut pas vraiment revérifier. Le score aide, mais c'est votre clic sur la source qui tranche."),
 
   {id:'style',r:7,type:'choice',opts:'style',def:'direct',reco:'direct',title:'Quel style préférez-vous ?',
    info:`Attention, demander "sois concis" tout court augmente les erreurs : l'IA n'a plus la place de nuancer. Nos formulations gardent toujours les réserves.`},
-  yn('ambig',7,'Demander une précision si la demande est ambiguë',
+  yn('ambig',7,'Demander une précision si votre demande est ambiguë',
      "Dans la majorité des cas, préciser sa demande, ou laisser l'IA demander une précision, donne un cadre et une réponse bien plus juste.",
-     "Sans cette règle, l'IA comble les trous en devinant (l'âge du patient, le contexte, le traitement en cours). Une question de sa part vaut mieux qu'une supposition."),
-  {id:'secu',r:7,type:'info',title:'Protection des données patients',
-   sub:"Cette règle est toujours ajoutée : l'IA vous alertera si vous collez des données qui permettent d'identifier un patient.",
-   info:"La HAS demande de ne jamais partager d'informations confidentielles avec une IA grand public."}
+     "Sans cette règle, l'IA comble les trous en devinant, que la demande soit clinique ou non (un courrier, une procédure, une synthèse). Une question de sa part vaut mieux qu'une supposition."),
+  yn('secu',7,'Me prévenir si je colle des données patient identifiantes',
+     "L'IA vous alerte si vous collez un nom, une date de naissance, un NIR ou une adresse, et propose de les anonymiser.",
+     "La HAS demande de ne jamais partager d'informations confidentielles avec une IA grand public. Cette règle sert de filet de sécurité, elle ne remplace pas votre vigilance.")
 ];
 
 /* ---------- Formulations : court (1 500) et complet (5 000) ---------- */
@@ -490,8 +509,13 @@ var TXT={
     pedago:{s:"- Explique pas à pas, avec un exemple concret, sans perdre en précision.",f:"- Explique pas à pas, avec un exemple concret tiré de la pratique, sans perdre en précision ni supprimer les réserves."},
     struct:{s:"- Réponses cliniques : 1. réponse courte 2. détails 3. sources 4. score.",f:"- Pour les questions cliniques, structure toujours ainsi : 1. Réponse courte ; 2. Détails et nuances ; 3. Sources avec liens ; 4. Score de fiabilité."}
   },
-  ambig:{s:"- Si ma demande est ambiguë, pose-moi une question avant de répondre.",
-       f:"- Si ma demande est ambiguë ou s'il manque une information importante (âge, contexte, traitement en cours), pose-moi une question avant de répondre."},
+  ambig:{s:"- Si ma demande est ambiguë ou incomplète, pose-moi une question avant de répondre.",
+       f:"- Si ma demande est ambiguë ou s'il manque une information importante pour bien répondre, pose-moi une question avant de répondre plutôt que de deviner."},
+  plan:{
+    clin:{s:"- Réponses cliniques : 1. réponse courte 2. détails 3. sources{SC}.",f:"- Pour les questions cliniques, structure toujours ainsi : 1. Réponse courte ; 2. Détails et nuances ; 3. Sources avec liens{SC}."},
+    deci:{s:"- Structure : 1. contexte 2. options 3. recommandation 4. points de vigilance.",f:"- Structure tes réponses ainsi : 1. Contexte en une phrase ; 2. Options possibles ; 3. Recommandation argumentée ; 4. Points de vigilance et sources."},
+    synth:{s:"- Structure : 1. l'essentiel en 3 points 2. incertitudes 3. à vérifier.",f:"- Structure tes réponses ainsi : 1. L'essentiel en 3 points ; 2. Ce qui reste incertain ; 3. Ce qu'il faut vérifier ; 4. Sources."}
+  },
   secu:{s:"- Alerte-moi si je colle des données patient identifiantes.",
        f:"Si je colle des données permettant d'identifier un patient (nom, date de naissance, NIR, adresse), alerte-moi et propose de les anonymiser. Rappelle que toute décision clinique reste sous ma responsabilité."}
 };
@@ -559,6 +583,13 @@ function buildPrompt(){
     return (P&&n)?line+' Précision : '+n:line;
   }
 
+  function srcExtra(){
+    var o=(state.m.src_a_x||[]).slice(0,extraMax());
+    var fs=clean(state.x.src_a);if(fs&&o.length<extraMax())o.push(fs);
+    return o;
+  }
+  function srcShort(){return (state.m.src_a||[]).map(function(v){return optOf(qById('src_a'),v).sh;}).concat(srcExtra());}
+
   /* 1. Profil, usages, public */
   var prof=optText(qById('prof'),a.prof),lieu=optText(qById('lieu'),a.lieu),l1='';
   if(prof&&lieu)l1='Je suis '+prof+' '+lieu+', en France.';
@@ -582,14 +613,18 @@ function buildPrompt(){
   /* 3. Fiabilité */
   var fl=[];
   ['jsp','source','inventees','certain','verif','doses'].forEach(function(id){
-    if(a[id]==='oui')fl.push(withNote(tx(TXT[id]),id));
+    if(a[id]==='oui'){
+      var ln=tx(TXT[id]);
+      if(!P&&id==='source'&&inSeq(qById('src_a'))){var sp=srcShort();ln=ln.replace(/ Priorité [^.]*\./,sp.length?' Priorité '+sp.join(', ')+'.':'');}
+      fl.push(withNote(ln,id));
+    }
   });
   add('Fiabilité',fl);
 
   /* 4. Sources (payant) */
   if(P){
     var sl=(state.m.src_a||[]).map(function(v){return optOf(qById('src_a'),v).t;});
-    var fs=clean(state.x.src_a);if(fs)sl.push(fs);
+    sl=sl.concat(srcExtra());
     var parts=[];
     if(sl.length)parts.push('Priorité : '+sl.join(', ')+'.');
     parts.push('Écarte blogs, forums et sites commerciaux.');
@@ -599,6 +634,9 @@ function buildPrompt(){
     parts.push("Pour les sujets non cliniques, ce cadre ne s'applique pas.");
     var sn=clean(state.n.src_a);if(sn)parts.push('Précision : '+sn);
     add('Sources (questions cliniques uniquement)',[parts.join(' ')]);
+  }else if(inSeq(qById('src_a'))&&a.source!=='oui'){
+    var ss=srcShort();
+    if(ss.length)add(null,['- Questions cliniques : privilégie '+ss.join(', ')+' ; écarte blogs et forums.']);
   }
 
   /* 5. Esprit critique */
@@ -629,12 +667,16 @@ function buildPrompt(){
 
   /* 7. Forme */
   var fo=[];
-  if(a.style&&TXT.style[a.style])fo.push(tx(TXT.style[a.style]));
+  if(a.style==='struct'){
+    var pl=TXT.plan[a.plan||'clin'];
+    fo.push(tx(pl).replace('{SC}',a.score==='oui'?(P?' ; 4. Score de fiabilité':' 4. score'):''));
+  }
+  else if(a.style&&TXT.style[a.style])fo.push(tx(TXT.style[a.style]));
   if(a.ambig==='oui')fo.push(tx(TXT.ambig));
   add('Forme',fo);
 
-  /* 8. Sécurité (toujours incluse) */
-  add('Sécurité',[tx(TXT.secu)]);
+  /* 8. Sécurité (au choix) */
+  if(a.secu==='oui')add('Sécurité',[tx(TXT.secu)]);
 
   /* 9. Commentaire final (gratuit) */
   var fin=clean(state.final);
@@ -705,14 +747,16 @@ var GLY={
   grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
   infinity:'<path d="M7 9c-3.500 0-3.500 6 0 6 3 0 7-6 10-6 3.500 0 3.500 6 0 6-3 0-7-6-10-6z"/>',
   dots:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
-  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>'
 };
 var OG={
   version:{court:'bolt',moyen:'clock',complet:'layers'},
   tool:{gpt_free:'bubble',gpt_paid:'bubbleStar',claude:'nib',other:'grid'},
   prof:{inf:'heart',mg:'steth',ms:'steth',cds:'clip',ph:'pill',kine:'pulse',sf:'heart',as:'person',autre:'dots'},
   lieu:{lib:'home',hop:'building',cli:'building',ehpad:'home',cds:'building',had:'home',autre:'dots'},
-  usage:{cour:'doc',pat:'heart',recos:'books',veille:'search',form:'grad',orga:'calendar'},
+  usage:{cour:'mail',cr:'doc',pat:'heart',recos:'books',veille:'search',form:'grad',orga:'calendar',proc:'clip'},
+  plan:{clin:'steth',deci:'scale',synth:'list'},
   pub:{pro:'steth',pat:'heart',sel:'swap'},
   role:{assist:'doc',med:'steth',cadre:'clip',ide:'heart',pharm:'pill',autre:'dots'},
   src:{has:'shield',ansm:'pill',cochrane:'books',pubmed:'flask',inter:'globe'},
@@ -765,8 +809,9 @@ function renderSteps(){
   }
   $('steps').innerHTML=h;
   $('pct').innerHTML=p+'<small>%</small>';
+  $('ringF').style.strokeDashoffset=(326.73*(1-p/100)).toFixed(2);
   var line1=state.done?'Votre texte est prêt':RUB[q.r].titre;
-  var line2=state.done?'Dernière étape : copiez-le dans votre outil':(q.id==='version'?'Choisissez la durée qui vous convient':'Étape '+(activePos+1)+' sur '+n+' · Question '+(s.indexOf(q)+1)+' sur '+s.length);
+  var line2=state.done?'Terminé':(q.id==='version'?'Première étape':'Étape '+(activePos+1)+' sur '+n);
   $('pst').innerHTML='<b>'+line1+'</b><span>'+line2+'</span>';
 }
 $('steps').addEventListener('click',function(e){
@@ -777,13 +822,14 @@ $('steps').addEventListener('click',function(e){
   goTo(first.id);
 });
 function renderPill(){
+  if(!$('pill'))return;
   var vo=state.a.version?optOf(QS[0],state.a.version):null;
   $('pill').innerHTML=tile(vo?OG.version[vo.v]:'clip','sm')+'<span>'+(vo?vo.d.replace(' minutes',' min'):'Assistant guidé')+'</span>';
 }
 function renderRecap(){
   var h='',a=state.a;
   var vo=a.version?optOf(QS[0],a.version):null;
-  if(vo)h+='<span class="rc">'+tile(OG.version[vo.v],'o')+'<span>'+vo.l+'</span></span>';
+  if(vo)h+='<span class="rc">'+tile(OG.version[vo.v],'o')+'<span>'+vo.l+' <small>'+vo.d+'</small></span></span>';
   if(a.tool&&TOOLS[a.tool])h+='<span class="rc">'+tile(OG.tool[a.tool],'c')+'<span>'+SHORT[a.tool]+' <small>'+TOOLS[a.tool].limit.toLocaleString('fr-FR')+' caractères</small></span></span>';
   var pf=a.prof?optText(qById('prof'),a.prof):'';
   if(pf)h+='<span class="rc">'+tile('person','')+'<span>'+cap1(pf)+'</span></span>';
@@ -820,13 +866,15 @@ function heroHtml(q,i,total){
   if(q.type==='multi'){
     (state.m[q.id]||[]).slice(0,6).forEach(function(v){minis+=tile(og(q,v),'c sm');});
   }
-  return '<aside class="hero" aria-hidden="true"><div class="stage"><span class="plate"></span><span class="tw">'+tile(g,'xl '+(RUBV[q.r]||''))+ck+'</span>'+
+  return '<aside class="hero" aria-hidden="true"><div class="stage"><span class="plate">'+(q.id==='version'?'':'<span class="plab">Question</span>')+'</span><span class="tw">'+tile(g,'xl '+(RUBV[q.r]||''))+ck+'</span>'+
     (q.id==='version'?'':'<span class="badge"><b>'+(i+1)+'</b><small>sur '+total+'</small></span>')+'</div>'+(minis?'<div class="minis">'+minis+'</div>':'')+'</aside>';
 }
 function renderQuestion(){
   var q=cur(),s=seq(),i=s.indexOf(q);
   var inRub=s.filter(function(x){return x.r===q.r;}),pos=inRub.indexOf(q);
   var back='<button type="button" class="nav" data-act="back" aria-label="Question précédente"'+(i===0?' disabled':'')+'>'+ICON.back+'</button>';
+  var answered=!!state.a[q.id];
+  var fwd='<button type="button" class="nav" data-act="fwd" aria-label="Question suivante"'+(answered?'':' disabled')+'>'+ICON.next+'</button>';
   var h='<div class="qg">'+heroHtml(q,i,s.length)+'<div class="main"><p class="eyebrow">'+RUB[q.r].titre+'</p>';
   if(q.intro&&pos===0)h+='<p class="intro">'+q.intro+'</p>';
   h+='<h2 class="q'+(q.title.length>46?' long':'')+'">'+q.title+'<button type="button" class="qm" data-act="info" id="bInfo" aria-expanded="false" aria-controls="info" aria-label="Plus d\'information sur cette question">?</button></h2>'+
@@ -841,7 +889,8 @@ function renderQuestion(){
     var v=state.a[q.id];
     h+='<div class="row">'+back+
        '<button type="button" class="yn" data-act="yn" data-v="oui" aria-pressed="'+(v==='oui')+'">'+(v==='oui'?ICON.check:ICON.circle)+'<span>Oui</span></button>'+
-       '<button type="button" class="yn" data-act="yn" data-v="non" aria-pressed="'+(v==='non')+'">'+(v==='non'?ICON.check:ICON.circle)+'<span>Non</span></button></div>'+
+       '<button type="button" class="yn" data-act="yn" data-v="non" aria-pressed="'+(v==='non')+'">'+(v==='non'?ICON.check:ICON.circle)+'<span>Non</span></button>'+(isLast(q)?'':fwd)+'</div>'+
+       (isLast(q)?'<div class="row2">'+cta('Générer mes instructions personnalisées',false,true)+'</div>':'')+
        '<button type="button" class="skip" data-act="skip">Passer cette question</button>';
   }else if(q.type==='choice'){
     var cv=state.a[q.id],list=optsOf(q),selOpt=optOf(q,cv),g3=list.length===3;
@@ -859,7 +908,17 @@ function renderQuestion(){
     if(askOn){
       h+='<label class="fl" for="fTxt">'+selOpt.ask+'</label><input type="text" class="txt fld" id="fTxt" data-ask="1" placeholder="'+selOpt.ph+'" autocomplete="off" maxlength="120">';
     }
-    h+='<div class="row2">'+back+(askOn?cta('Continuer',!clean(state.x[q.id]),false):'')+'</div>';
+    var planOn=q.id==='style'&&cv==='struct';
+    if(planOn){
+      h+='<p class="fl">Quel plan ?</p><div class="opts g3" role="radiogroup">';
+      OPT.plan.forEach(function(o){
+        var on=state.a.plan===o.v;
+        h+='<button type="button" class="opt vert" role="radio" aria-checked="'+on+'" aria-pressed="'+on+'" data-act="plan" data-v="'+o.v+'">'+tile(OG.plan[o.v],'c')+
+           '<span class="ot"><span>'+o.l+'</span><small>'+o.d+'</small></span><span class="ck">'+ICON.check+'</span></button>';
+      });
+      h+='</div>';
+    }
+    h+='<div class="row2">'+back+(askOn?cta('Continuer',!clean(state.x[q.id]),false):(planOn?cta('Continuer',!state.a.plan,false):'<span class="sp"></span>'+fwd))+'</div>';
     if(!q.required)h+='<button type="button" class="skip" data-act="skip">Passer cette question</button>';
   }else if(q.type==='multi'){
     var arr=state.m[q.id]||[],max=q.max?(isPaid()?q.max.paid:q.max.free):0;
@@ -876,14 +935,14 @@ function renderQuestion(){
       h+='<label class="fl" for="fTxt">'+q.free.lbl+'</label>';
       if(ex.length){
         h+='<div class="chips xs">';
-        ex.forEach(function(t,k){h+='<span class="chip2 xc" aria-pressed="true">'+ICON.boxOn+'<span class="xt"></span><button type="button" class="xr" data-act="rmx" data-i="'+k+'" aria-label="Retirer cet usage">&times;</button></span>';});
+        ex.forEach(function(t,k){h+='<span class="chip2 xc" aria-pressed="true">'+ICON.boxOn+'<span class="xt"></span><button type="button" class="xr" data-act="rmx" data-i="'+k+'" aria-label="Retirer">&times;</button></span>';});
         h+='</div>';
       }
       if(ex.length<extraMax()){
-        h+='<div class="addrow"><input type="text" class="txt" id="fTxt" placeholder="'+q.free.ph+'" autocomplete="off" maxlength="160"><button type="button" class="addx" data-act="addx" aria-label="Ajouter cet usage" title="Valider et ajouter un autre usage">+</button></div>';
-        h+='<p class="mx">'+ex.length+' / '+extraMax()+' autres usages ajoutés. Validez avec + pour en ajouter un autre.</p>';
+        h+='<div class="addrow"><input type="text" class="txt" id="fTxt" placeholder="'+q.free.ph+'" autocomplete="off" maxlength="160"><button type="button" class="addx" data-act="addx" aria-label="Ajouter" title="Valider et en ajouter '+q.free.un+'">+</button></div>';
+        h+='<p class="mx">'+ex.length+' / '+extraMax()+' autres '+q.free.up+' '+q.free.ag+'. Validez avec + pour en ajouter '+q.free.un+'.</p>';
       }else{
-        h+='<p class="mx">Maximum atteint : '+extraMax()+' autres usages.</p>';
+        h+='<p class="mx">Maximum atteint : '+extraMax()+' autres '+q.free.up+'.</p>';
       }
     }
     else if(q.free)h+='<label class="fl" for="fTxt">'+q.free.lbl+'</label><input type="text" class="txt fld" id="fTxt" placeholder="'+q.free.ph+'" autocomplete="off" maxlength="160">';
@@ -916,7 +975,7 @@ $('card').addEventListener('click',function(e){
   else if(act==='yn'){
     state.a[q.id]=v;
     refresh();
-    advanceLater(q.id);
+    if(!isLast(q))advanceLater(q.id);
   }
   else if(act==='pick'){
     state.a[q.id]=v;
@@ -925,8 +984,10 @@ $('card').addEventListener('click',function(e){
     var o=optOf(q,v);
     refresh();
     if(o&&o.ask){var f=$('fTxt');if(f)f.focus();}
-    else advanceLater(q.id);
+    else if(!(q.id==='style'&&v==='struct'))advanceLater(q.id);
   }
+  else if(act==='plan'){state.a.plan=v;refresh();advanceLater(q.id);}
+  else if(act==='fwd'){next();}
   else if(act==='addx'){
     var ex2=state.m[q.id+'_x']||[],tv=clean(state.x[q.id]);
     if(tv&&ex2.length<extraMax()){ex2.push(tv);state.m[q.id+'_x']=ex2;state.x[q.id]='';}
@@ -969,7 +1030,7 @@ $('card').addEventListener('keydown',function(e){
   }
 });
 function trimUsage(){
-  var max=isPaid()?6:3,arr=state.m.usage||[];
+  var max=isPaid()?8:3,arr=state.m.usage||[];
   if(arr.length>max)state.m.usage=arr.slice(0,max);
 }
 
